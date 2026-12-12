@@ -3,150 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lenso: Windows için hızlı fotoğraf ve video görüntüleyici</title>
-<meta name="description" content="Lenso fotoğraf, video ve müziği beklemeden açar. iPhone fotoğrafları (HEIC) dahil, ek bir şey kurmadan. Windows için ücretsiz, Türkçe.">
-<meta property="og:title" content="Lenso">
-<meta property="og:description" content="Fotoğraf, video ve müziği beklemeden açar. iPhone fotoğrafları dahil. Windows için ücretsiz.">
-<meta property="og:image" content="https://redwhite0.github.io/lenso/img/uygulama.webp">
+<title>Lenso, Windows için fotoğraf ve video görüntüleyici</title>
+<meta name="description" content="Windows için fotoğraf, video ve müzik görüntüleyici. iPhone fotoğraflarını (HEIC) ek bir şey kurmadan açar. Ücretsiz ve Türkçe.">
+<meta property="og:title" content="Lenso"><meta property="og:description" content="Windows için fotoğraf, video ve müzik görüntüleyici. iPhone fotoğraflarını (HEIC) ek bir şey kurmadan açar. Ücretsiz ve Türkçe."><meta property="og:image" content="https://redwhite0.github.io/lenso/img/uygulama.webp">
 <link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
 <style>
-  :root { --amber: #e6ab5e; --amber-lt: #f4d7a8; --ink: #2b1806; --brown: #5a3a17; --shell: #17171a; --shell-2: #232328; --text: #e8e6e1; --dim: #a09d96; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--amber); color: var(--ink); font: 400 18px/1.55 "Gabarito", "Segoe UI Variable Text", "Segoe UI", sans-serif; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
-  h1, h2, h3 { margin: 0; line-height: 1.06; text-wrap: balance; }
-  h1 { font-size: clamp(42px, 6.4vw, 84px); font-weight: 800; letter-spacing: -.03em; }
-  h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 700; letter-spacing: -.02em; }
-  h3 { font-size: 22px; font-weight: 700; }
-  p { margin: 0; }
-  kbd { font: 600 .84em/1 "Gabarito", "Segoe UI", sans-serif; display: inline-block; padding: .45em .65em; border-radius: 7px; background: var(--ink); color: var(--amber-lt); white-space: nowrap; }
-  .btn { display: inline-block; padding: 15px 26px 16px; border-radius: 999px; background: var(--ink); color: #ffe9c8; font-weight: 700; text-decoration: none; }
-  .btn:hover { background: #4a2c10; }
+  body { margin: 0; font: 400 17px/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, p, dl, dd { margin: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+body { background: #e0a458; color: #22160a; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .app { height: 100svh; min-height: 540px; max-height: 1100px; display: grid; grid-template-rows: auto 1fr auto auto; background: #161616; color: #ececec; outline: 0; }
+  .app header { display: flex; align-items: stretch; background: #1f1f1f; min-height: 66px; }
+  .logo { width: 40px; height: 40px; align-self: center; margin-left: 20px; }
+  .id { flex: 1; min-width: 0; padding: 11px 20px; } .id b { display: block; font-size: 19px; line-height: 1.3; } .id span { font-size: 14px; color: #9c9c9c; white-space: nowrap; }
+  .app button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  .app .nav { width: 62px; display: grid; place-items: center; } .nav:hover { background: #333; }
+  .dl { display: flex; flex-direction: column; justify-content: center; padding: 8px 30px; background: #e0a458; color: #22160a; font-weight: 600; font-size: 19px; line-height: 1.3; text-decoration: none; white-space: nowrap; } .dl:hover { background: #ecb56e; } .dl span { font-weight: 400; font-size: 14px; }
+  .stage { min-height: 0; } .stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .app .tag { justify-self: center; padding: 12px 20px; font-size: 22px; font-weight: 600; } .tag:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .strip { display: flex; gap: 3px; padding: 8px 20px 12px; background: #1f1f1f; overflow-x: auto; }
+  .strip button { flex: none; opacity: .5; border-bottom: 3px solid transparent; } .strip button:hover { opacity: .85; } .strip button[aria-current=true] { opacity: 1; border-color: #e0a458; }
+  .strip img { display: block; width: 110px; height: 70px; object-fit: cover; }
+  .say { padding: 54px clamp(20px, 4vw, 56px) 18px; max-width: 1180px; font-size: clamp(25px, 3.1vw, 38px); font-weight: 600; line-height: 1.24; }
+  .table { padding: 30px clamp(20px, 4vw, 56px) 72px; }
+  .table dl { max-width: 1060px; }
+  .table dl > div { display: grid; grid-template-columns: 210px 1fr; gap: 4px 28px; padding: 22px 0; }
+  .table dt { font-size: 23px; font-weight: 600; line-height: 1.2; }
+  .table dd { max-width: 66ch; }
+  .table dd p + p { margin-top: 10px; }
+  @media (max-width: 700px) { .table dl > div { grid-template-columns: 1fr; } }
+.table dl > div { border-top: 1px solid #a8742f; } .table dd { color: #3d2a12; } .table :focus-visible { outline-color: #22160a; }
+  .keys { border-collapse: collapse; } .keys td { padding: 3px 28px 3px 0; } .keys td:first-child { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 700px) { .strip img { width: 74px; height: 48px; } .app .nav { width: 46px; } .dl { padding: 8px 16px; } .id span { display: none; } .id { padding: 20px 14px; } }
 
-  .top { display: flex; align-items: center; gap: 11px; padding: 22px 0; font-weight: 800; font-size: 21px; }
-  .top img { width: 36px; height: 36px; }
-  .top a { margin-left: auto; font-weight: 600; font-size: 17px; }
-  .lead { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px 56px; align-items: end; padding: 34px 0 44px; }
-  .lead p { font-size: 20px; line-height: 1.45; color: var(--brown); }
-  .lead .btn { margin-top: 22px; }
-  .lead small { display: block; margin-top: 11px; font-size: 15.5px; color: var(--brown); }
-
-  /* Çalışan küçük Lenso */
-  .app { background: #0e0e10; color: var(--text); border-radius: 16px; overflow: hidden; outline-offset: 5px; }
-  .app header { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--shell); padding: 11px 18px 12px; }
-  .app header b { display: block; font-size: 17px; line-height: 1.3; }
-  .app header span { font-size: 14px; color: var(--dim); }
-  .app header div:last-child { display: flex; gap: 8px; }
-  .app button { font: inherit; color: inherit; border: 0; cursor: pointer; }
-  .app :focus-visible { outline-color: var(--amber); }
-  .nav { width: 44px; height: 40px; border-radius: 9px; background: var(--shell-2); display: grid; place-items: center; }
-  .nav:hover { background: #33333a; }
-  .nav svg { width: 18px; height: 18px; }
-  .stage { height: clamp(230px, 47vw, 560px); padding: 18px 18px 0; }
-  .stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .tag { display: block; margin: 14px auto 16px; padding: 8px 18px 9px !important; border-radius: 9px; background: var(--shell) !important; font-weight: 600 !important; font-size: 18px !important; }
-  .tag:hover { background: var(--shell-2) !important; }
-  .strip { display: flex; gap: 8px; padding: 10px; background: var(--shell); overflow-x: auto; }
-  .strip button { flex: 0 0 auto; padding: 0; background: none; border-radius: 6px; overflow: hidden; opacity: .5; }
-  .strip button:hover { opacity: .8; }
-  .strip button[aria-current=true] { opacity: 1; box-shadow: 0 0 0 2px var(--amber); }
-  .strip img { display: block; width: 104px; height: 66px; object-fit: cover; }
-  .hint { padding: 16px 0 0; text-align: center; color: var(--brown); }
-
-  .facts { padding: 96px 0 92px; }
-  .facts .wrap { display: grid; grid-template-columns: 1fr 1.7fr; gap: 40px 72px; }
-  .facts h2 { position: sticky; top: 40px; align-self: start; }
-  .facts li { padding: 0 0 34px; color: var(--brown); max-width: 62ch; }
-  .facts ul { list-style: none; margin: 0; padding: 0; }
-  .facts h3 { color: var(--ink); margin-bottom: 6px; }
-
-  .dark { background: #2b1806; color: #ecd2aa; padding: 88px 0; }
-  .dark h2 { color: #fff3df; }
-  .dark kbd { background: var(--amber); color: var(--ink); }
-  .dark :focus-visible { outline-color: var(--amber); }
-  table { width: 100%; border-collapse: collapse; margin-top: 34px; }
-  td { padding: 14px 24px 14px 0; border-top: 1px solid #4f3313; vertical-align: baseline; }
-  td:first-child { width: 250px; }
-
-  .get { background: var(--amber-lt); padding: 84px 0; }
-  .get .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; }
-  .get .btn { margin-top: 26px; }
-  .get small { display: block; margin-top: 13px; font-size: 16px; }
-  .get ol { margin: 0; padding-left: 1.3em; display: grid; gap: 16px; }
-  footer { background: var(--amber-lt); padding: 0 0 44px; font-size: 16px; color: var(--brown); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 34px; border-top: 1px solid #d3ad72; padding-top: 28px; }
-  footer p { flex: 1 1 460px; max-width: 78ch; }
-
-  @media (max-width: 800px) {
-    .lead, .facts .wrap, .get .wrap { grid-template-columns: 1fr; }
-    .facts h2 { position: static; }
-    td { display: block; padding: 0 0 14px; border: 0; }
-    td:first-child { border-top: 1px solid #4f3313; padding: 14px 0 6px; width: auto; }
-    .strip img { width: 78px; height: 50px; }
-  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><img src="img/icon.png" alt="">Lenso <a href="#indir">İndir</a></div>
-  <div class="lead">
-    <h1>Çift tıkla, fotoğraf karşında.</h1>
-    <div><p>Lenso fotoğraf, video ve müzik açar. Beklemeden, ek bir şey kurmadan. Yapması gereken bu, onu da iyi yapar.</p>
-      <a class="btn" href="https://github.com/redwhite0/lenso/releases/latest/download/LensoSetup.exe">Windows için indir</a>
-      <small>Ücretsiz, 43 MB. Windows 10 ve 11.</small></div>
-  </div>
-  <div class="app" id="app" tabindex="0" role="group" aria-label="Lenso denemesi: ok tuşlarıyla fotoğraf değiştir">
-    <header><div><b id="n"></b><span id="m"></span></div>
-      <div><button class="nav" id="prev" aria-label="Önceki fotoğraf"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11.5 3 5.5 9l6 6"/></svg></button><button class="nav" id="next" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6.5 3 6 6-6 6"/></svg></button></div></header>
-    <div class="stage"><img id="pic" width="1600" height="1000" src="img/kizil_vadi.webp" alt=""></div>
-    <button class="tag" id="tag" aria-live="polite"></button>
-    <div class="strip" id="strip"></div>
-  </div>
-  <p class="hint">Burada da çalışıyor: ok tuşlarıyla gez, altındaki ada tıklayıp kopyala.</p>
+<div class="app" id="app" tabindex="0" role="group" aria-label="Lenso denemesi, ok tuşlarıyla fotoğraf değiştir">
+  <header><img class="logo" src="img/icon.png" alt="Lenso"><div class="id"><b id="n"></b><span id="m"></span></div>
+    <button class="nav" id="prev" aria-label="Önceki fotoğraf"><svg viewBox="0 0 18 18" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11.5 3 5.5 9l6 6"/></svg></button><button class="nav" id="next" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 18 18" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6.5 3 6 6-6 6"/></svg></button>
+    <a class="dl" href="https://github.com/redwhite0/lenso/releases/latest/download/LensoSetup.exe">Lenso’yu indir<span>Ücretsiz, 43 MB</span></a></header>
+  <div class="stage"><img id="pic" width="1600" height="1000" src="img/kizil_vadi.webp" alt=""></div>
+  <button class="tag" id="tag" aria-live="polite"></button>
+  <div class="strip" id="strip"></div>
 </div>
-
 <main>
-  <section class="facts"><div class="wrap">
-    <h2>Ne açarsan aç, sormaz</h2>
-    <ul>
-      <li><h3>iPhone fotoğrafları</h3>HEIC dosyaları Windows'un ücretli ya da ayrı eklentileri olmadan, doğru yönde ve doğru renkte açılır.</li>
-      <li><h3>Her tür video ve müzik</h3>MP4, MOV, MKV, WebM, AVI, MP3, FLAC. Kare kare ilerler, hızını değiştirir, beğendiğin kareyi fotoğraf olarak kaydeder.</li>
-      <li><h3>Yanlışlıkla sildiğin geri gelir</h3>Ctrl+Z silmeyi, taşımayı, ad değiştirmeyi ve döndürmeyi geri alır. Geri dönüşüm kutusu olmayan USB bellekte sormadan silmez.</li>
-      <li><h3>Döndürünce bozulmaz</h3>Telefon fotoğrafları kalite kaybetmeden döner; çekim tarihi ve konum bilgisi dosyada kalır.</li>
-      <li><h3>Yüzlerce fotoğraf arasında iş görür</h3>İşaretle, hepsini birden taşı. İki fotoğrafı yan yana koy, aynı noktaya yakınlaş. Adıyla ara.</li>
-      <li><h3>Göz yormaz</h3>Koyu ve sade. Düğmeler fotoğrafın üstünde değil, yerinde durur.</li>
-    </ul>
-  </div></section>
-
-  <section class="dark"><div class="wrap">
-    <h2>Elini klavyeden çekme</h2>
-    <table>
-      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Önceki, sonraki dosya</td></tr>
-      <tr><td><kbd>C</kbd></td><td>Dosyanın adını kopyalar, uzantısı olmadan</td></tr>
-      <tr><td><kbd>P</kbd> sonra <kbd>Ctrl</kbd> <kbd>M</kbd></td><td>Beğendiklerini işaretler, hepsini seçtiğin klasöre taşır</td></tr>
-      <tr><td><kbd>Y</kbd></td><td>İki fotoğrafı yan yana karşılaştırır</td></tr>
-      <tr><td><kbd>G</kbd></td><td>Klasörün tamamını ızgarada gösterir</td></tr>
-      <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd></td><td>Son yaptığını geri alır, silme dahil</td></tr>
-    </table>
-  </div></section>
-
-  <section class="get" id="indir"><div class="wrap">
-    <div><h2>Lenso'yu kur</h2>
-      <a class="btn" href="https://github.com/redwhite0/lenso/releases/latest/download/LensoSetup.exe">LensoSetup.exe'yi indir</a>
-      <small><a href="https://github.com/redwhite0/lenso/releases">Yenilikler ve eski sürümler</a></small></div>
-    <ol>
-      <li>İndirdiğin LensoSetup.exe'yi aç. Yönetici izni istemez.</li>
-      <li>Windows "bilgisayarınızı korudu" derse <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a bas. Programın dijital sertifikası olmadığı için çıkar.</li>
-      <li>Fotoğrafların hep Lenso ile açılsın istersen bitişteki <b>Varsayılan yap</b> düğmesini kullan.</li>
-    </ol>
-  </div></section>
+  <p class="say">Lenso, Windows için bir fotoğraf ve video görüntüleyici. Yukarıdaki de ona benzer çalışıyor: ok tuşlarıyla gez, ada tıklayıp kopyala.</p>
+  <section class="table"><dl>
+    <div><dt>Fotoğraf</dt><dd>JPG, PNG, WebP, GIF, AVIF, TIFF, çoğu kameranın RAW dosyası ve iPhone’un HEIC’i. HEIC için Windows’un ayrı eklentisi gerekmez.</dd></div>
+    <div><dt>Video, müzik</dt><dd>MP4, MOV, MKV, WebM, AVI, MP3, FLAC. Kare kare ilerler, hızını değiştirir, istediğin kareyi fotoğraf olarak kaydeder.</dd></div>
+    <div><dt>Düzenleme</dt><dd>Döndürür, adını değiştirir, taşır. Telefon fotoğrafı dönerken kalite kaybetmez. Ctrl+Z hepsini geri alır, sildiğini bile.</dd></div>
+    <div><dt>Tuşlar</dt><dd><table class="keys"><tr><td>← →</td><td>Önceki, sonraki</td></tr><tr><td>C</td><td>Adını kopyala</td></tr><tr><td>P</td><td>İşaretle; Ctrl+M işaretlileri taşır</td></tr><tr><td>Y</td><td>İki fotoğrafı yan yana koy</td></tr><tr><td>G</td><td>Klasörün tamamı</td></tr></table></dd></div>
+    <div><dt>Gizlilik</dt><dd>Fotoğrafların bilgisayarından çıkmaz. İnternete yalnızca günde bir, GitHub’da yeni sürüm var mı diye bakmak için çıkar. Ayarlar’dan kapanır.</dd></div>
+    <div><dt>Güncelleme</dt><dd>Yeni sürümü haber verir, sen onaylayınca kurar. <a href="https://github.com/redwhite0/lenso/releases">Neler değişti</a></dd></div>
+    <div><dt>Kurulum</dt><dd><p>Windows 10 ve 11. Yönetici izni istemez.</p><p>Programın dijital sertifikası yok, bu yüzden Windows ilk açılışta “bilgisayarınızı korudu” der. <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b>.</p></dd></div>
+    <div><dt>İçindekiler</dt><dd>Bazı videoları <a href="https://mpv.io">mpv</a> (GPL) oynatır. <a href="https://github.com/mpv-player/mpv">Kaynak kodu</a>, <a href="https://github.com/shinchiro/mpv-winbuild-cmake">derleme dosyaları</a>.</dd></div>
+    <div><dt>Capto</dt><dd>Aynı elden çıkan <a href="https://redwhite0.github.io/capto/">ekran görüntüsü programı</a>.</dd></div>
+  </dl></section>
 </main>
-<footer><div class="wrap"><p>Lenso yalnızca güncelleme denetlerken internete bağlanır: GitHub'a "yeni sürüm var mı" diye sorar, hakkında bilgi göndermez. Ayarlar'dan kapatabilirsin. Bazı videoları <a href="https://mpv.io">mpv</a> (GPL) oynatır; <a href="https://github.com/mpv-player/mpv">kaynak kodu</a> ve <a href="https://github.com/shinchiro/mpv-winbuild-cmake">derleme dosyaları</a> açıktır.</p><a href="https://redwhite0.github.io/capto/">Ekran görüntüsü ve kaydı: Capto</a></div></footer>
-
 <script>
 const F = [['gece_yaylasi', '3,1 MB'], ['kar_ve_gol', '3,4 MB'], ['kizil_vadi', '3,7 MB'], ['koyda_sabah', '3,5 MB'], ['yesil_tepeler', '3,6 MB']];
 const $ = id => document.getElementById(id); let i = 2, t;
@@ -156,7 +72,7 @@ const thumbs = F.map(([n], k) => {
 });
 function go(k) {
   i = (k + F.length) % F.length; const [n, s] = F[i];
-  $('pic').src = `img/${n}.webp`; $('pic').alt = `Örnek fotoğraf: ${n}`; $('n').textContent = n; $('m').textContent = `${i + 1} / ${F.length}, 2400 × 1500, ${s}`;
+  $('pic').src = `img/${n}.webp`; $('pic').alt = `Örnek fotoğraf: ${n}`; $('n').textContent = n; $('m').textContent = `${i + 1} / ${F.length}, 2400 × 1500,  ${s}`;
   clearTimeout(t); $('tag').textContent = n; thumbs.forEach((b, j) => b.setAttribute('aria-current', j === i));
 }
 $('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1);
