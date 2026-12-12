@@ -4,7 +4,7 @@
 
 Windows için hızlı fotoğraf, video ve müzik görüntüleyici. iPhone fotoğraflarını (HEIC) ek bir şey kurmadan açar.
 
-**[Tanıtım sayfası](https://redwhite0.github.io/lenso/)** | **[LensoSetup.exe'yi indir](https://github.com/redwhite0/lenso/releases/latest/download/LensoSetup.exe)** | [Yenilikler](https://github.com/redwhite0/lenso/releases)
+**[Tanıtım sayfası](https://redwhitelabs.github.io/lenso/)** | **[LensoSetup.exe'yi indir](https://github.com/RedWhiteLabs/lenso/releases/latest/download/LensoSetup.exe)** | [Yenilikler](https://github.com/RedWhiteLabs/lenso/releases)
 
 ![Lenso](img/uygulama.webp)
 
