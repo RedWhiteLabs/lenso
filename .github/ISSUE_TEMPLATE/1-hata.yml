@@ -1,0 +1,29 @@
+name: Hata bildir
+description: Lenso beklediğin gibi çalışmadıysa
+labels: [bug]
+body:
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu?
+      description: Ne yaptığını, ne beklediğini ve ne olduğunu yaz. Ekran görüntüsünü buraya sürükleyebilirsin.
+      placeholder: Bir HEIC dosyasını açtım, fotoğraf yan döndü.
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Lenso sürümü
+      placeholder: 1.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 11, Windows 10]
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Yazdıkların ve eklediğin görüntüler herkese açıktır. Kişisel bilgi varsa önce kapat.
